@@ -1,0 +1,28 @@
+{
+  "recording_mode": "factory_passive",
+  "control_mode": "servo_counts",
+  "action_schema": "servo_counts_binary_gripper",
+  "gripper": {
+    "closed_threshold_count": 1965
+  },
+  "fps": 5,
+  "action_offset_frames": 1,
+  "max_pair_skew_s": 0.25,
+  "max_period_error_s": 0.15,
+  "robot": {
+    "backend": "factory_serial",
+    "port": "/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0",
+    "baudrate": 1000000,
+    "timeout_s": 0.25
+  },
+  "camera": {
+    "backend": "realsense",
+    "serial": "245022302383",
+    "width": 640,
+    "height": 480,
+    "fps": 15,
+    "warmup_frames": 5,
+    "timeout_ms": 1500,
+    "mount": "front_fixed"
+  }
+}

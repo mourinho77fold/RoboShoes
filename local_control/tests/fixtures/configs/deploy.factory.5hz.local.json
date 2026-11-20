@@ -1,0 +1,126 @@
+{
+  "control_mode": "servo_counts",
+  "fps": 5,
+  "calibration_id": null,
+  "initial_pose_file": "initial_pose.rack-aurora.episode19.json",
+  "robot": {
+    "port": "/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0",
+    "timeout_s": 0.08,
+    "speed_field": 200,
+    "acceleration_field": 10
+  },
+  "camera": {
+    "serial": "245022302383",
+    "width": 640,
+    "height": 480,
+    "fps": 5,
+    "mount": "front_fixed",
+    "warmup_frames": 5,
+    "timeout_ms": 1500
+  },
+  "cameras": {
+    "front": {
+      "serial": "245022302383",
+      "mount": "front_fixed",
+      "native_fps": 30,
+      "width": 640,
+      "height": 480,
+      "model": "D455"
+    },
+    "wrist": {
+      "serial": "HY400516001016A12G00403",
+      "mount": "eye_in_hand",
+      "native_fps": 10,
+      "width": 640,
+      "height": 480,
+      "model": "Aurora930",
+      "image_transform": "letterbox_black_top40_bottom40"
+    }
+  },
+  "safety": {
+    "validated_on_hardware": false,
+    "lower": [
+      254,
+      822,
+      989,
+      734,
+      177,
+      1033
+    ],
+    "upper": [
+      3859,
+      3260,
+      4062,
+      3148,
+      3965,
+      2805
+    ],
+    "max_step": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "max_tracking_error": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "max_velocity_counts_s": [
+      300,
+      300,
+      300,
+      300,
+      300,
+      300
+    ],
+    "lease_s": 0.5,
+    "max_observation_age_s": 0.5,
+    "max_feedback_s": 0.06,
+    "max_pair_skew_s": 0.03,
+    "max_cycle_s": 0.3
+  },
+  "notes": "Shoe rack Aurora/D455 5Hz paired observation, binary gripper and 10-action chunks. Reset to new dataset episode 19 frame 0; existing control bounds, rates and binary endpoints retained.",
+  "pi_control": {
+    "mode": "action_chunk",
+    "fps": 5,
+    "chunk_size": 10,
+    "speed_field": 200,
+    "acceleration_field": 10,
+    "max_step_counts": [
+      512,
+      512,
+      512,
+      512,
+      512,
+      512
+    ],
+    "max_tracking_error_counts": [
+      512,
+      512,
+      512,
+      512,
+      512,
+      512
+    ],
+    "max_observation_age_s": 2.0,
+    "heartbeat_timeout_s": 1.0,
+    "max_tick_lateness_s": 0.1,
+    "binary_gripper": {
+      "open_count": 1197,
+      "closed_count": 2717,
+      "label_rule": "0=open, 1=closed; configured endpoint positions; no grasp/contact confirmation"
+    },
+    "arm_feedback_pacing": {
+      "max_wait_s": 2.0,
+      "max_total_wait_s": 4.0
+    }
+  },
+  "sampling_master": "wrist",
+  "camera_pairing_clock": "laptop_monotonic_receive"
+}

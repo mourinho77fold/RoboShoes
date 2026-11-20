@@ -1,0 +1,62 @@
+{
+  "recording_mode": "factory_passive",
+  "control_mode": "servo_counts",
+  "action_schema": "servo_counts_binary_gripper",
+  "gripper": {
+    "closed_threshold_count": 1965,
+    "label_rule": "future servo_6_count > threshold => closed(1), otherwise open(0)"
+  },
+  "fps": 5,
+  "max_episode_duration_s": 600,
+  "action_offset_frames": 1,
+  "max_pair_skew_s": 0.03,
+  "max_period_error_s": 0.03,
+  "robot": {
+    "backend": "factory_remote",
+    "acquisition": "continuous",
+    "base_url": "http://127.0.0.1:18766",
+    "token_file": "../.secrets/camera.token",
+    "timeout_s": 5.0,
+    "max_round_trip_s": 2.0,
+    "max_batch_transfer_s": 10.0
+  },
+  "camera": {
+    "backend": "paired_remote",
+    "serial": "245022302383",
+    "width": 640,
+    "height": 480,
+    "fps": 5,
+    "mount": "front_fixed",
+    "native_fps": 30,
+    "model": "D455"
+  },
+  "cameras": {
+    "front": {
+      "backend": "paired_remote",
+      "serial": "245022302383",
+      "width": 640,
+      "height": 480,
+      "fps": 5,
+      "mount": "front_fixed",
+      "native_fps": 30,
+      "model": "D455"
+    },
+    "wrist": {
+      "backend": "paired_remote",
+      "serial": "HY400516001016A12G00403",
+      "width": 640,
+      "height": 480,
+      "fps": 5,
+      "mount": "eye_in_hand",
+      "native_fps": 10,
+      "model": "Aurora930",
+      "native_width": 640,
+      "native_height": 400,
+      "image_transform": "letterbox_black_top40_bottom40",
+      "timestamp_domain": "aurora_device_clock"
+    }
+  },
+  "notes": "D455 front RGB 30FPS; Aurora930 wrist RGB 640x400 NV12 10FPS, lossless letterbox to 640x480. Aurora every second frame drives 5Hz paired RGB+one feedback query. Pair by laptop monotonic receive times, not cross-device hardware timestamps. Aurora USB timing: 200ms +/-30ms cadence; 30ms image/feedback pairing remains unchanged. Larger stalls still stop, never filled.",
+  "sampling_master": "wrist",
+  "camera_pairing_clock": "laptop_monotonic_receive"
+}

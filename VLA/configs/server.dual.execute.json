@@ -1,0 +1,141 @@
+{
+  "control_mode": "servo_counts",
+  "model": {
+    "backend": "websocket",
+    "host": "127.0.0.1",
+    "port": 8005,
+    "timeout_s": 10.0,
+    "api_key_env": "PI05_API_KEY",
+    "max_message_bytes": 67108864,
+    "contract_confirmed": true
+  },
+  "robot": {
+    "backend": "factory_deploy",
+    "base_url": "http://127.0.0.1:18769",
+    "token_file": "../.secrets/arm.token",
+    "timeout_s": 5.0,
+    "max_round_trip_s": 2.0,
+    "max_pair_skew_s": 0.03,
+    "persistent_observations": false
+  },
+  "cameras": [
+    {
+      "name": "front",
+      "backend": "paired_remote",
+      "width": 640,
+      "height": 480,
+      "fps": 5,
+      "observation_path": [
+        "observation.images.front"
+      ],
+      "resize": null,
+      "layout": "HWC",
+      "serial": "245022302383",
+      "mount": "front_fixed"
+    },
+    {
+      "name": "wrist",
+      "backend": "paired_remote",
+      "width": 640,
+      "height": 480,
+      "fps": 5,
+      "observation_path": [
+        "observation.images.wrist"
+      ],
+      "resize": null,
+      "layout": "HWC",
+      "serial": "HY400516001016A12G00403",
+      "mount": "eye_in_hand"
+    }
+  ],
+  "contract": {
+    "state_path": [
+      "observation.state"
+    ],
+    "prompt_path": [
+      "prompt"
+    ],
+    "action_path": [
+      "actions"
+    ],
+    "state_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "state_scale": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "state_offset": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "action_dim": 6,
+    "action_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "action_scale": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "action_offset": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "action_mode": "absolute",
+    "delta_reference": "observation"
+  },
+  "control": {
+    "fps": 5,
+    "duration_ms": 200,
+    "execute_horizon": 10,
+    "max_observation_age_s": 2.0,
+    "max_inference_s": 1.0,
+    "max_pair_skew_s": 2.0,
+    "execution_mode": "action_chunk",
+    "binary_gripper": {
+      "open_count": 1197,
+      "closed_count": 2717,
+      "wait_for_close": true,
+      "input_mode": "binary_score",
+      "input_mode_confirmed": true,
+      "threshold": 0.5
+    }
+  },
+  "safety": {
+    "validated_on_hardware": false,
+    "lower": null,
+    "upper": null,
+    "max_step": null,
+    "max_tracking_error": null,
+    "max_feedback_age_s": 0.5
+  },
+  "initial_pose_file": "../../local_control/configs/initial_pose.rack-aurora.episode19.json",
+  "task_prompt": "Pick up the shoe and place it on the shoe rack.",
+  "notes": "Dual front/wrist images and raw six-count state at 5Hz; model actions: five absolute counts and gripper_closed score >=0.5. Reset shares ACT dual episode0 file."
+}

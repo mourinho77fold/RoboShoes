@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "pose_id": "episode-000019-frame-000000",
+  "control_mode": "servo_counts",
+  "target_counts": [
+    2785,
+    2820,
+    1034,
+    2093,
+    2080,
+    1197
+  ],
+  "source": {
+    "dataset_root": "../remote_control/data/shoes-rack-aurora-dual-5hz-v001",
+    "parquet_relative_path": "data/chunk-000/episode_000019.parquet",
+    "parquet_sha256": "004aa63a1df83a99550ee701e629ae4de282208344ead71ad631d2f0bb12aff5",
+    "field": "observation.state",
+    "episode_index": 19,
+    "frame_index": 0,
+    "timestamp": 0.0
+  },
+  "reset": {
+    "control_hz": 10,
+    "max_velocity_counts_s": [
+      50,
+      50,
+      50,
+      50,
+      50,
+      50
+    ],
+    "tolerance_counts": [
+      12,
+      20,
+      60,
+      20,
+      10,
+      8
+    ],
+    "stable_samples": 5,
+    "timeout_s": 120,
+    "heartbeat_timeout_s": 1.0,
+    "speed_field": 50,
+    "acceleration_field": 5,
+    "strategy": "segmented",
+    "segment_counts": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ]
+  },
+  "notes": "Exact measured observation.state of shoe-rack Aurora dataset episode 19 frame 0, including raw gripper count. Reset speeds/tolerances retained."
+}

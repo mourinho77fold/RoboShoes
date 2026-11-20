@@ -1,0 +1,1 @@
+Supplier SDK deptrum-stream-aurora900-linux-x86_64-v1.1.19-18.04, from Hiwonder Aurora930-Pro public ROS2 x86_64 bundle. Original header copyright applies. Camera use only; no firmware upgrade binaries bundled.

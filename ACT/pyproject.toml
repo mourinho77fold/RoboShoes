@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexarm-act"
+version = "0.1.0"
+requires-python = ">=3.10,<3.13"
+dependencies = ["numpy>=1.24,<3", "Pillow>=10,<12", "nexarm-local-control==0.1.0", "nexarm-remote-control==0.1.0"]
+
+[project.optional-dependencies]
+train = ["lerobot==0.3.3", "datasets==3.6.0", "huggingface-hub>=0.34.2,<1", "av==14.2.0", "opencv-python-headless>=4.9,<5"]
+test = ["pytest>=8,<10"]
+report = ["matplotlib>=3.8,<4"]
+
+[project.scripts]
+nexarm-act = "nexarm_act.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["nexarm_act*"]
+namespaces = true

@@ -1,0 +1,115 @@
+{
+  "control_mode": "cartesian_pose",
+  "model": {
+    "backend": "websocket",
+    "host": "127.0.0.1",
+    "port": 8005,
+    "timeout_s": 5.0,
+    "api_key_env": "PI05_API_KEY",
+    "max_message_bytes": 67108864,
+    "contract_confirmed": false
+  },
+  "robot": {
+    "backend": "serial",
+    "port": "/dev/serial/by-id/REPLACE_WITH_NEXARM",
+    "timeout_s": 0.5
+  },
+  "cameras": [
+    {
+      "name": "front",
+      "backend": "realsense",
+      "serial": "REPLACE_WITH_D455_SERIAL",
+      "width": 640,
+      "height": 480,
+      "fps": 30,
+      "warmup_frames": 5,
+      "timeout_ms": 1500,
+      "observation_path": [
+        "observation/image"
+      ],
+      "resize": [
+        224,
+        224
+      ],
+      "layout": "HWC"
+    }
+  ],
+  "contract": {
+    "state_path": [
+      "observation/state"
+    ],
+    "prompt_path": [
+      "prompt"
+    ],
+    "action_path": [
+      "actions"
+    ],
+    "state_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "state_scale": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "state_offset": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "action_dim": 6,
+    "action_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "action_scale": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "action_offset": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "action_mode": "absolute",
+    "delta_reference": "observation"
+  },
+  "control": {
+    "fps": 5,
+    "duration_ms": 200,
+    "execute_horizon": 1,
+    "max_observation_age_s": 1.0,
+    "max_inference_s": 0.5,
+    "max_pair_skew_s": 0.25
+  },
+  "safety": {
+    "validated_on_hardware": false,
+    "lower": null,
+    "upper": null,
+    "max_step": null,
+    "max_tracking_error": null,
+    "max_feedback_age_s": 0.5
+  }
+}

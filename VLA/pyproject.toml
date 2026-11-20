@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexarm-pi05"
+version = "0.1.0"
+description = "NexArm observations to remote OpenPI inference and guarded execution"
+requires-python = ">=3.10"
+dependencies = ["nexarm-act==0.1.0", "numpy>=1.24,<3", "Pillow>=10,<13", "msgpack>=1.0,<2", "websockets>=15,<16"]
+
+[project.optional-dependencies]
+realsense = ["pyrealsense2>=2.55"]
+opencv = ["opencv-python-headless>=4.8"]
+test = ["pytest>=8,<10"]
+dataset = ["pyarrow>=14"]
+
+[project.scripts]
+nexarm-pi05 = "nexarm_pi05.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

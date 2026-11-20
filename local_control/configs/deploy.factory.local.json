@@ -1,0 +1,96 @@
+{
+  "control_mode": "servo_counts",
+  "fps": 30,
+  "calibration_id": null,
+  "initial_pose_file": "initial_pose.episode0.json",
+  "robot": {
+    "port": "/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0",
+    "timeout_s": 0.08,
+    "speed_field": 200,
+    "acceleration_field": 10
+  },
+  "camera": {
+    "serial": "245022302383",
+    "width": 640,
+    "height": 480,
+    "fps": 30,
+    "mount": "eye_in_hand",
+    "warmup_frames": 5,
+    "timeout_ms": 500
+  },
+  "safety": {
+    "validated_on_hardware": false,
+    "lower": [
+      254,
+      822,
+      989,
+      734,
+      177,
+      1033
+    ],
+    "upper": [
+      3859,
+      3260,
+      4062,
+      3148,
+      3965,
+      2805
+    ],
+    "max_step": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "max_tracking_error": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "max_velocity_counts_s": [
+      300,
+      300,
+      300,
+      300,
+      300,
+      300
+    ],
+    "lease_s": 0.3,
+    "max_observation_age_s": 0.15,
+    "max_feedback_s": 0.06,
+    "max_pair_skew_s": 0.03,
+    "max_cycle_s": 0.05
+  },
+  "notes": "Bounds inherited from operator-approved manual extrema. Other limits/speed are commissioning settings, NOT hardware-validated. Reject out-of-range proposals; never clip or silently resample a 30-Hz model.",
+  "pi_control": {
+    "mode": "action_chunk",
+    "fps": 30,
+    "chunk_size": 10,
+    "speed_field": 200,
+    "acceleration_field": 10,
+    "max_step_counts": [
+      512,
+      512,
+      512,
+      512,
+      512,
+      512
+    ],
+    "max_tracking_error_counts": [
+      512,
+      512,
+      512,
+      512,
+      512,
+      512
+    ],
+    "max_observation_age_s": 2.0,
+    "heartbeat_timeout_s": 1.0,
+    "max_tick_lateness_s": 0.1
+  }
+}

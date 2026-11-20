@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+testpaths = ["ACT/tests", "remote_control/tests", "local_control/tests", "VLA/tests"]
+addopts = "--import-mode=importlib"
+pythonpath = ["ACT/src", "remote_control/src", "local_control/src", "VLA/src", "ACT", "local_control/tests", "VLA/tests"]
+markers = ["integration: requires optional LeRobot/torch dependencies"]

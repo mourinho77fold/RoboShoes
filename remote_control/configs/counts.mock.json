@@ -1,0 +1,62 @@
+{
+  "control_mode": "servo_counts",
+  "fps": 5,
+  "robot": {
+    "backend": "mock",
+    "initial_state": [
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048
+    ]
+  },
+  "camera": {
+    "backend": "mock",
+    "width": 64,
+    "height": 64,
+    "fps": 5
+  },
+  "safety": {
+    "lower": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1195
+    ],
+    "upper": [
+      3000,
+      3000,
+      3000,
+      3000,
+      3000,
+      2833
+    ],
+    "max_step": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "max_tracking_error": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "max_feedback_age_s": 0.5,
+    "validated_on_hardware": false
+  },
+  "collection": {
+    "max_observation_age_s": 0.5,
+    "max_source_age_s": 0.5,
+    "max_period_error_s": 0.15
+  }
+}

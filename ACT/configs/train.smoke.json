@@ -1,0 +1,28 @@
+{
+  "dataset_root": "data/smoke-demo",
+  "repo_id": "local/nexarm-act-smoke",
+  "output_dir": "outputs/act-smoke",
+  "device": "cpu",
+  "steps": 2,
+  "batch_size": 2,
+  "chunk_size": 3,
+  "n_action_steps": 1,
+  "image_size": [
+    32,
+    32
+  ],
+  "cpu_threads": 1,
+  "eval_every": 1,
+  "save_every": 1,
+  "pretrained_backbone_weights": null,
+  "architecture": {
+    "dim_model": 32,
+    "n_heads": 4,
+    "dim_feedforward": 64,
+    "n_encoder_layers": 1,
+    "n_decoder_layers": 1,
+    "latent_dim": 4,
+    "n_vae_encoder_layers": 1,
+    "dropout": 0.0
+  }
+}

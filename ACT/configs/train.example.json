@@ -1,0 +1,11 @@
+{
+  "dataset_root": "data/shoe-pilot-v001",
+  "repo_id": "local/nexarm-shoe-pilot-v001",
+  "output_dir": "outputs/act-shoe-v001",
+  "device": "cuda",
+  "batch_size": 8,
+  "steps": 20000,
+  "chunk_size": 10,
+  "n_action_steps": 1,
+  "seed": 42
+}

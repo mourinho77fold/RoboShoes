@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexarm-remote-control"
+version = "0.1.0"
+requires-python = ">=3.10,<3.13"
+dependencies = ["numpy>=1.24,<3", "Pillow>=10,<12", "nexarm-local-control==0.1.0"]
+
+[project.optional-dependencies]
+dataset = ["lerobot==0.3.3", "datasets==3.6.0", "huggingface-hub>=0.34.2,<1", "av==14.2.0", "opencv-python-headless>=4.9,<5"]
+test = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["nexarm_act*"]
+namespaces = true

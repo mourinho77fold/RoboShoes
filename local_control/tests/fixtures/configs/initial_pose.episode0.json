@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "pose_id": "episode-000000-frame-000000",
+  "control_mode": "servo_counts",
+  "target_counts": [
+    2013,
+    2345,
+    1862,
+    3075,
+    1995,
+    1194
+  ],
+  "source": {
+    "dataset_root": "/path/to/RoboShoes/ACT/data/shoes-server-30hz-20261022-v001",
+    "parquet_relative_path": "data/chunk-000/episode_000000.parquet",
+    "parquet_sha256": "d0986b9b03a3a52d0b300ab2b9301e6262604cf7d0a9fd7d4459713237b0d844",
+    "field": "observation.state",
+    "episode_index": 0,
+    "frame_index": 0,
+    "timestamp": 0.0,
+    "verified_training_copy_sha256": "d0986b9b03a3a52d0b300ab2b9301e6262604cf7d0a9fd7d4459713237b0d844"
+  },
+  "reset": {
+    "control_hz": 10,
+    "max_velocity_counts_s": [
+      50,
+      50,
+      50,
+      50,
+      50,
+      50
+    ],
+    "tolerance_counts": [
+      12,
+      20,
+      60,
+      20,
+      10,
+      8
+    ],
+    "stable_samples": 5,
+    "timeout_s": 120,
+    "heartbeat_timeout_s": 1.0,
+    "speed_field": 50,
+    "acceleration_field": 5,
+    "strategy": "segmented",
+    "segment_counts": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ]
+  },
+  "notes": "Exact episode0 frame0 target. Low-speed segmented reset; initial inspection tolerance [6,20,60,20,10,8] count reflects measured loaded-joint static error (axis3 approximately 50, axis4 approximately 12). Completion means within these tolerances, not exact pose matching. Includes gripper, no collision planner; no validation flags changed. 2026-11-05: axis1 return tolerance 6 -> 12 counts, based on repeated observed stationary errors of 7-8 counts; all target positions, other tolerances and speeds retained."
+}

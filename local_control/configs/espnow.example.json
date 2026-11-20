@@ -1,0 +1,41 @@
+{
+  "control_mode": "servo_counts",
+  "fps": 5,
+  "calibration_id": null,
+  "robot": {
+    "backend": "espnow_serial",
+    "port": "/dev/serial/by-id/REPLACE_WITH_ACT_FOLLOWER_ESP32",
+    "timeout_s": 0.5,
+    "leader_mac": null,
+    "channel": 2,
+    "lease_ms": 600,
+    "feedback_max_age_ms": 200,
+    "target_max_age_ms": 250,
+    "speed_counts_per_s": 100
+  },
+  "camera": {
+    "backend": "realsense",
+    "serial": "REPLACE_WITH_REALSENSE_SERIAL",
+    "width": 640,
+    "height": 480,
+    "fps": 15,
+    "warmup_frames": 5,
+    "timeout_ms": 1500
+  },
+  "safety": {
+    "validated_on_hardware": false,
+    "lower": null,
+    "upper": null,
+    "max_step": null,
+    "max_tracking_error": null,
+    "max_feedback_age_s": 0.25
+  },
+  "collection": {
+    "max_pair_skew_s": 0.25,
+    "max_observation_age_s": 0.5,
+    "max_source_age_s": 0.25,
+    "max_period_error_s": 0.1,
+    "control_lease_s": 0.6
+  },
+  "notes": "Requires ACT/firmware/NexArmActBridge firmware on follower; never flash automatically. Raw servo counts are not angles. Fill calibrated integer limits, physical leader MAC and calibration_id before enabling."
+}

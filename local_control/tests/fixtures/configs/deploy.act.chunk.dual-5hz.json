@@ -1,0 +1,42 @@
+{
+  "checkpoint": "checkpoints/act-rack-aurora-5hz-v1/best",
+  "device": "cuda",
+  "initial_pose_file": "initial_pose.rack-aurora.episode19.json",
+  "base_url": "http://127.0.0.1:18769",
+  "token_file": "/path/to/RoboShoes/.secrets/arm.token",
+  "fps": 5,
+  "camera_serial": "245022302383",
+  "camera_mount": "front_fixed",
+  "cameras": {
+    "front": {
+      "serial": "245022302383",
+      "mount": "front_fixed",
+      "model": "D455",
+      "native_fps": 30
+    },
+    "wrist": {
+      "serial": "HY400516001016A12G00403",
+      "mount": "eye_in_hand",
+      "model": "Aurora930",
+      "native_fps": 10,
+      "image_transform": "letterbox_black_top40_bottom40"
+    }
+  },
+  "max_pair_skew_s": 0.03,
+  "max_inference_s": 0.1,
+  "max_round_trip_s": 0.5,
+  "max_cycle_s": 0.3,
+  "trial_seconds": 3,
+  "timeout_s": 2.0,
+  "chunk_prefix": 10,
+  "expected_control_mode": "servo_counts_binary_gripper",
+  "gripper_mode": "fixed",
+  "binary_gripper": {
+    "open_count": 1197,
+    "closed_count": 2717
+  },
+  "chunks": 1,
+  "prediction_frames": 10,
+  "require_arm_feedback_pacing": true,
+  "camera_pairing_clock": "laptop_monotonic_receive"
+}
