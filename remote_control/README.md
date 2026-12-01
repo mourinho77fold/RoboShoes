@@ -2,7 +2,34 @@
 
 主臂继续用原厂 ESP-NOW 控制从臂；本模块在服务器终端记录两相机和从臂反馈。采集器不生成主臂控制动作。
 
-## 开始采集
+## 在连接设备的 Ubuntu 电脑上录制
+
+接好 NexArm 从臂、D455 前视相机和 Aurora930 腕部相机。以下命令在仓库根目录运行。
+Windows 用户可以在 PowerShell 中用 `ssh -t 用户名@采集主机` 登录这台电脑，在 SSH 终端中操作。
+
+首次准备（Python 3.10–3.12，已安装 RealSense 运行库、Aurora930 厂商 SDK 和 g++）：
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e './local_control[hardware]' -e './remote_control[dataset]'
+export AURORA_SDK_DIR=/实际路径/aurora930-sdk
+bash local_control/tools/setup_aurora.sh
+python local_control/tools/init_tokens.py
+```
+
+核对 `remote_control/configs/factory.server.json` 中的设备序列号。前视序列号同时出现在 `camera.serial` 和 `cameras.front.serial`，腕部序列号在 `cameras.wrist.serial`。新入口从同一份配置设置设备和录制元数据。当前用户需要有串口及两台相机的访问权限。若串口自动识别不正确，用 `ARM_SERIAL_PORT` 指定从臂的实际设备路径。
+
+```bash
+# 以一条短示范试录，使用单独的数据目录；首次录制时让程序创建目录。
+.venv/bin/python remote_control/record_local.py --root data/shoe-placement-test
+# 正式采集，使用 ACT 默认训练目录。
+.venv/bin/python remote_control/record_local.py
+```
+
+程序在采集主机内部连接设备和录制器，共用一个交互终端。按 Enter 开始，遥操作放鞋，按 S 保存成功示范，等终端显示保存结果后按 Q 退出。在 `remote_control/data/shoe-placement-test` 的 `videos` 下回放前视和腕部视频，在 `data` 下查看对应集的 Parquet 数据。再次用同一目录运行可续采。`--check-only` 只检查配置及数据集元数据。运行单机入口前，请退出仍占用设备或配置端口的旧采集服务。
+
+## 在服务器上录制
 
 先按 local_control 的说明启动本地采集链路。服务器配置文件是 `configs/factory.server.json`，默认相机服务端口 18766。从仓库根目录运行：
 

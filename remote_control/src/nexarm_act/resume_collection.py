@@ -1,5 +1,6 @@
 """Continue the shoes dataset in the server terminal, with offline preflight."""
 import argparse
+from contextlib import nullcontext
 import json
 from pathlib import Path
 
@@ -46,7 +47,7 @@ def preflight(root, config, repo_id):
             'hardware_contacted': False, 'motion_commands_sent': 0}
 
 
-def main(argv=None):
+def main(argv=None, *, device_session=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--config', type=Path, default=PROJECT / 'configs/factory.server.json')
     p.add_argument('--root', type=Path, default=DEFAULT_ROOT)
@@ -58,7 +59,8 @@ def main(argv=None):
     p.add_argument('--task', default='pick up the shoe and place it on the shoe rack')
     p.add_argument('--check-only', action='store_true', help='Offline metadata check; no device or network access')
     args = p.parse_args(argv)
-    report = preflight(args.root, json.loads(args.config.read_text()), args.repo_id)
+    config = json.loads(args.config.read_text())
+    report = preflight(args.root, config, args.repo_id)
     print(json.dumps(report, ensure_ascii=False, indent=2), flush=True)
     if args.check_only:
         return 0
@@ -68,7 +70,8 @@ def main(argv=None):
     if report['resume']:command.append('--resume')
     for name in ('operator', 'shoe_id', 'scene_id', 'session_id', 'task'):
         command.extend(['--' + name.replace('_', '-'), getattr(args, name)])
-    return collect(command)
+    with device_session(config) if device_session else nullcontext():
+        return collect(command)
 
 
 if __name__ == '__main__':

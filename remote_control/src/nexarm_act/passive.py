@@ -451,7 +451,7 @@ def main(argv=None):
         config["camera"] = {"backend": "mock", "width": 320, "height": 240, "fps": config["fps"]}
     remote = not args.mock and config["robot"]["backend"] == "factory_remote"
     if remote:
-        print("服务器通过 SSH 链路接收本地配对 RGB/六路反馈；本工具不发送运动指令。", flush=True)
+        print("从采集服务接收已配对的 RGB 图像与六路关节反馈。", flush=True)
     elif not args.mock:
         print("打开 USB 可能复位原厂固件。首次检查请支撑从臂、断开舵机动力；本工具只查询 command 11。", flush=True)
     try:
